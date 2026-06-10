@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket Surprise from kingsanjii 🐉</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:radial-gradient(circle at center,#0a0f2c,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+}
+
+#startBtn{
+    padding:16px 40px;
+    border:none;
+    border-radius:15px;
+    font-size:22px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+    box-shadow:0 0 20px #ff9800;
+    z-index:100;
+}
+
+#rocket{
+    position:absolute;
+    bottom:-120px;
+    font-size:90px;
+    opacity:0;
+}
+
+.launch{
+    animation:launch 2.2s ease-in forwards;
+}
+
+@keyframes launch{
+    from{
+        bottom:-120px;
+        opacity:1;
+    }
+    to{
+        bottom:120%;
+        opacity:1;
+    }
+}
+
+.firework{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+}
+
+.flash{
+    position:absolute;
+    inset:0;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+}
+
+.flash.show{
+    animation:flash .4s;
+}
+
+@keyframes flash{
+    0%{opacity:.8;}
+    100%{opacity:0;}
+}
+
+#photo{
+    position:absolute;
+    width:320px;
+    max-width:85%;
+    border-radius:20px;
+    box-shadow:
+    0 0 20px white,
+    0 0 50px cyan,
+    0 0 80px #00ffff;
+    opacity:0;
+    transform:scale(.6);
+    transition:1s;
+}
+
+#photo.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+#text{
+    position:absolute;
+    top:12%;
+    color:white;
+    font-size:38px;
+    font-weight:bold;
+    opacity:0;
+    transition:1s;
+    text-shadow:0 0 20px cyan;
+}
+
+#text.show{
+    opacity:1;
+}
+</style>
+</head>
+<body>
+
+<button id="startBtn">🚀 MULAI</button>
+
+<div id="rocket">🚀</div>
+<div class="flash" id="flash"></div>
+
+<div id="text">😴 SURPRISE 🐉</div>
+
+<img id="photo" src="https://files.catbox.moe/ht3xkr.jpg">
+
+<script>
+
+const btn = document.getElementById("startBtn");
+const rocket = document.getElementById("rocket");
+const flash = document.getElementById("flash");
+
+btn.onclick = () => {
+
+    btn.style.display = "none";
+
+    rocket.classList.add("launch");
+
+    setTimeout(() => {
+
+        let interval = setInterval(() => {
+
+            createFirework();
+
+            flash.classList.add("show");
+            setTimeout(()=>{
+                flash.classList.remove("show");
+            },300);
+
+        },120);
+
+        setTimeout(() => {
+
+            clearInterval(interval);
+
+            document.getElementById("photo")
+            .classList.add("show");
+
+            document.getElementById("text")
+            .classList.add("show");
+
+        },5000);
+
+    },1800);
+};
+
+function createFirework(){
+
+    let centerX = Math.random()*window.innerWidth;
+    let centerY = Math.random()*window.innerHeight*0.7;
+
+    for(let i=0;i<35;i++){
+
+        let p = document.createElement("div");
+        p.className = "firework";
+
+        p.style.left = centerX + "px";
+        p.style.top = centerY + "px";
+
+        p.style.background =
+        `hsl(${Math.random()*360},100%,60%)`;
+
+        document.body.appendChild(p);
+
+        let angle = (Math.PI*2/35)*i;
+        let distance = 60 + Math.random()*120;
+
+        p.animate([
+            {
+                transform:"translate(0,0) scale(1)",
+                opacity:1
+            },
+            {
+                transform:`translate(
+                ${Math.cos(angle)*distance}px,
+                ${Math.sin(angle)*distance}px)
+                scale(0)`,
+                opacity:0
+            }
+        ],{
+            duration:1400,
+            easing:"ease-out"
+        });
+
+        setTimeout(()=>{
+            p.remove();
+        },1400);
+    }
+}
+</script>
+
+</body>
+</html>
